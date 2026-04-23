@@ -8,34 +8,26 @@ const bcrypt = require("bcrypt");
 
 // const dotenv = require("dotenv");
 
-const UserModel = require("./model/User");
-const VolunteerModel = require("./model/Volunteer");
-const AidRequestModel = require("./model/AidRequest");
-const RequestModel = require("./model/Request");
-const inventoryRoutes = require("./routes/inventoryRoutes");
-const alertRoutes = require("./routes/alertRoutes");
-const donationRoutes = require("./routes/donationRoutes");
-const supplyDonationRoutes = require("./routes/supplyDonationRoutes");
-const donorImpactRoutes = require("./routes/donorImpactRoutes");
-const storageAnalyticsRoutes = require("./routes/storageAnalyticsRoutes");
-const OperationModel = require("./model/Operation");
-const VolunteerTaskModel = require("./model/VolunteerTask");
-const NGOAgencyModel = require("./model/NGOAgency");
-const CollabPostModel = require("./model/CollabPost");
-const DonationModel = require("./model/Donation");
+const UserModel = require("../model/User");
+const VolunteerModel = require("../model/Volunteer");
+const AidRequestModel = require("../model/AidRequest");
+const RequestModel = require("../model/Request");
+const inventoryRoutes = require("../routes/inventoryRoutes");
+const alertRoutes = require("../routes/alertRoutes");
+const donationRoutes = require("../routes/donationRoutes");
+const supplyDonationRoutes = require("../routes/supplyDonationRoutes");
+const donorImpactRoutes = require("../routes/donorImpactRoutes");
+const storageAnalyticsRoutes = require("../routes/storageAnalyticsRoutes");
+const OperationModel = require("../model/Operation");
+const VolunteerTaskModel = require("../model/VolunteerTask");
+const NGOAgencyModel = require("../model/NGOAgency");
+const CollabPostModel = require("../model/CollabPost");
+const DonationModel = require("../model/Donation");
 
 const app = express();
-const BannedModel = require("./model/Banned");
-const NotificationModel = require("./model/Notification");
+const BannedModel = require("../model/Banned");
+const NotificationModel = require("../model/Notification");
 
-const http = require("http");
-const { Server } = require("socket.io");
-
-const server = http.createServer(app);
-
-const io = new Server(server, {
-  cors: { origin: "*" },
-});
 const DISTRICT_COORDS = {
   Dhaka: { lat: 23.8103, lng: 90.4125 },
   Chattogram: { lat: 22.3569, lng: 91.7832 },
@@ -103,16 +95,6 @@ const DISTRICT_COORDS = {
 };
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin1@resqrelief.com";
-
-global.io = io;
-
-io.on("connection", (socket) => {
-  console.log("User connected:", socket.id);
-
-  socket.on("join", (email) => {
-    socket.join(email);
-  });
-});
 
 app.use(express.json());
 app.use(express.static("public"));
