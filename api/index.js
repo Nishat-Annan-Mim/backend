@@ -2506,6 +2506,9 @@ app.get("/api/stats", async (req, res) => {
   }
 });
 
+app.get("/", (req, res) => {
+  res.send("Welcome to the ResQRelief API!");
+});
 /* ---------------- Server ---------------- */
 
 //server.listen(process.env.PORT, () => {
